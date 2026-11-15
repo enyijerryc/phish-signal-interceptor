@@ -1,5 +1,6 @@
 # `phish-signal-interceptor`
 
+[![CI](https://github.com/enyijerryc/phish-signal-interceptor/actions/workflows/ci.yml/badge.svg)](https://github.com/enyijerryc/phish-signal-interceptor/actions)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![Architecture: Pluggable Analyzer](https://img.shields.io/badge/Architecture-IntelOwl%20%7C%20Forta-purple.svg)](#architecture)
 [![SIEM Standard: Wazuh / ECS](https://img.shields.io/badge/SIEM-Wazuh%20%7C%20ECS-orange.svg)](#detection-and-alert-schema)
@@ -268,3 +269,36 @@ The `TriageEngine` aggregates all findings, computes a composite risk score (0â€
   }
 }
 ```
+
+---
+
+## Milestone 5: CLI Scanner & Automated Testing
+
+### Running the Terminal Scanner on Any `.eml` File
+
+You can scan raw `.eml` files directly from your terminal:
+
+```bash
+# Scan with human-readable colored summary banner
+python -m phish_signal.cli tests/fixtures/spoofed_chase.eml
+
+# Output raw Wazuh/ECS JSON alert only (for piping to jq or SIEM agents)
+python -m phish_signal.cli tests/fixtures/spoofed_chase.eml --json-only
+```
+
+### Running the Automated Test Suite
+
+```bash
+# Run all 53 unit and integration tests
+PYTHONPATH=src pytest tests/ -v
+
+# Run with test coverage report
+PYTHONPATH=src pytest tests/ --cov=src --cov-report=term-missing
+```
+
+### Continuous Integration (CI)
+
+Every commit pushed to `main` is validated automatically by **GitHub Actions** across Python 3.12 and 3.13, ensuring:
+- 100% test pass rate across all analyzers, triage scoring, and schemas.
+- Code linting and style verification via `ruff`.
+

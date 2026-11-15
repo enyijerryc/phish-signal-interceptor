@@ -1,0 +1,19 @@
+From: "Chase Fraud Prevention" <alerts@evil-mailer.net>
+To: victim@target.com
+Subject: Urgent: Unauthorized Account Login Detected
+Date: Sun, 15 Nov 2026 12:00:00 +0000
+Message-ID: <threat-98765@evil-mailer.net>
+Return-Path: bounces@another-spoofer.xyz
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Dear Customer,
+
+We detected an unauthorized login to your Chase checking account from an unrecognized device.
+Please verify your identity immediately by clicking here:
+http://198.51.100.44/chase/login.php
+
+Failure to verify will result in immediate account suspension within 24 hours.
+
+Sincerely,
+Chase Fraud Prevention Team

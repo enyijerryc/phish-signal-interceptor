@@ -1,0 +1,19 @@
+From: "GitHub Billing" <billing@github.com>
+To: customer@target.com
+Subject: Your Monthly GitHub Subscription Receipt
+Date: Sun, 15 Nov 2026 14:00:00 +0000
+Message-ID: <receipt-112233@github.com>
+Return-Path: bounces@github.com
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi Jeremiah,
+
+Thanks for using GitHub! This is a receipt for your monthly Copilot subscription.
+Amount: $10.00 USD
+
+You can view your receipt and billing history anytime at:
+https://github.com/settings/billing
+
+Thanks,
+The GitHub Team

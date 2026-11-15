@@ -7,10 +7,10 @@
 ---
 
 ## Current Status Checkpoint
-- **Active Milestone:** Milestone 5 (Automated Testing, Sample EML Fixtures & GitHub Actions CI)
-- **Current Sub-task:** Create sample `.eml` test fixtures and `.github/workflows/ci.yml` pipeline
-- **Next Resume Action:** Implement CLI end-to-end scanner, create EML fixtures, and configure GitHub Actions CI.
-- **Last Updated:** 2026-11-15 (Milestone 4 Complete, 47/47 tests passing)
+- **Active Milestone:** ALL MILESTONES COMPLETE! 🏆 Flagship Portfolio Project Shipped
+- **Current Sub-task:** Review target organizations (`gsocorganizations.dev`), pick Top 3, and plan #100DaysOfCode launch
+- **Next Resume Action:** Explore GreedyBear repository and start public build logs
+- **Last Updated:** 2026-11-15 (All 5 Milestones Complete, 53/53 tests passing, CI live)
 
 ---
 
@@ -49,7 +49,13 @@
 - [x] Total suite: 47/47 tests passing (100% pass rate)
 - [x] Documentation update in `README.md` & `ENGINEERING_LOG.md`
 
-### [ ] Milestone 5: Automated Testing (`pytest`) & GitHub Actions CI Pipeline
+### [x] Milestone 5: Automated Testing (`pytest`) & GitHub Actions CI Pipeline
+- [x] Create realistic `.eml` test fixtures (`tests/fixtures/spoofed_chase.eml`, `clean_receipt.eml`)
+- [x] Implement terminal scanner CLI (`src/phish_signal/cli.py`)
+- [x] Unit tests in `tests/test_cli.py` (6 tests, all passing)
+- [x] Total test suite: 53/53 tests passing (100% pass rate)
+- [x] Configure `.github/workflows/ci.yml` (automated testing across Python 3.12 & 3.13)
+- [x] Documentation update in `README.md` & `ENGINEERING_LOG.md`
 - [ ] Concept verification: RFC 5322 `From:` vs RFC 5321 `Return-Path` & hop validation
 - [ ] Implement `src/phish_signal/analyzers/header_analyzer.py`
 - [ ] Implement URL and domain extraction heuristics

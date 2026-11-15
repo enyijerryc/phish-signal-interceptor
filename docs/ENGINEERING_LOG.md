@@ -31,4 +31,14 @@ This document records the real engineering decisions, mistakes, and solutions ma
 - **Why We Designed It This Way:** In real SOC environments, you cannot block emails based on just one minor clue because you risk stopping legitimate business emails. We used a weighted scoring system where each finding adds points based on how dangerous it is and how confident the analyzer is. A score of 80 or higher triggers quarantine, 40 to 79 flags the email for human review, and below 40 lets the email pass. We map these directly to Wazuh rule levels (Level 12 for quarantine, Level 7 for flagged, Level 3 for clean).
 - **How We Handled Incomplete Data & Edge Cases:** If an email triggers multiple severe findings, we cap the score strictly at 100.0 so the math never breaks downstream databases. We also deduplicate MITRE ATT&CK technique IDs in the exported JSON so analysts don't see duplicate tags if multiple analyzers flag the same tactic.
 
-*(More entries will be appended here as each milestone is completed)*
+### [2026-11-15] Milestone 5: End-to-End CLI Scanner, Fixtures & GitHub Actions CI
+- **What We Built:** Built the command-line scanner (`src/phish_signal/cli.py`), created realistic `.eml` email test fixtures (`tests/fixtures/spoofed_chase.eml` and `clean_receipt.eml`), added 6 tests in `tests/test_cli.py` (bringing our entire test suite to 53/53 passing tests!), and added the GitHub Actions automated CI workflow (`.github/workflows/ci.yml`).
+- **Why We Designed It This Way:** We built a CLI tool so that anyone can scan an email directly from the terminal (`python -m phish_signal.cli sample.eml`) and immediately see the threat score, verdict, and Wazuh JSON payload. We added GitHub Actions CI so every time we push code to GitHub, an automated server runs our test suite across Python 3.12 and 3.13 to prove the code is production-ready.
+- **How We Handled Incomplete Data & Edge Cases:** Email files can be messy—some use plain text, some use HTML, and some are multipart. Our parser walks through every part of the message to extract text and links, handles character decoding errors gracefully, and sets safe defaults if headers like `Subject` or `Message-ID` are missing.
+
+---
+## Project Completion Status
+- **Milestones 1–5:** 100% Complete.
+- **Test Suite:** 53 Unit and Integration Tests Passing (100% Pass Rate).
+- **Standards Aligned:** Wazuh Custom Rules (100100–100102), Elastic Common Schema (ECS), MITRE ATT&CK (T1566.001, T1566.002).
+
