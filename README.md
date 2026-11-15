@@ -190,3 +190,81 @@ findings = analyzer.analyze(observable)
 for finding in findings:
     print(finding.model_dump_json(indent=2))
 ```
+
+---
+
+## Milestone 4: Triage Engine & Wazuh/ECS SIEM Reporter
+
+The `TriageEngine` aggregates all findings, computes a composite risk score (0–100), and emits normalized JSON alerts mapped to **Elastic Common Schema (ECS)** and **Wazuh custom rules**.
+
+### Scoring Matrix & Verdict Thresholds
+
+| Composite Score | Verdict | SOC Operational Action | Wazuh Rule ID | Wazuh Level |
+|:---|:---|:---|:---|:---|
+| **$\ge 80.0$** | `QUARANTINED_TRUE_POSITIVE` | Automated gateway drop / quarantine | `100100` | Level 12 (Critical) |
+| **$40.0 - 79.9$** | `FLAGGED_SUSPICIOUS` | Escalated to Tier-1 analyst for manual review | `100101` | Level 7 (Medium) |
+| **$< 40.0$** | `PASSED_CLEAN` | Delivered to recipient mailbox | `100102` | Level 3 (Low) |
+
+### Sample Wazuh / ECS JSON Alert Output
+
+```json
+{
+  "@timestamp": "2026-11-15T17:40:00Z",
+  "event": {
+    "kind": "alert",
+    "category": ["network", "threat"],
+    "type": ["indicator"],
+    "outcome": "failure",
+    "severity": 12,
+    "risk_score": 90.0
+  },
+  "wazuh": {
+    "rule": {
+      "id": 100100,
+      "level": 12,
+      "description": "PhishSignal: Critical email threat detected and quarantined"
+    },
+    "verdict": "QUARANTINED_TRUE_POSITIVE"
+  },
+  "threat": {
+    "framework": "MITRE ATT&CK",
+    "tactic": {
+      "id": "TA0001",
+      "name": "Initial Access"
+    },
+    "technique": {
+      "id": ["T1566.001", "T1566.002"]
+    }
+  },
+  "email": {
+    "from": {
+      "address": "alerts@evil-mailer.net",
+      "display_name": "Chase Fraud Department"
+    },
+    "to": {
+      "address": "victim@target.com"
+    },
+    "subject": "Urgent: Unauthorized Login Detected",
+    "return_path": "bounces@another-spoofer.xyz"
+  },
+  "phish_signal": {
+    "finding_count": 2,
+    "findings": [
+      {
+        "analyzer_id": "dns_posture",
+        "title": "Exploitable Spoofing Posture (SPF SoftFail with DMARC p=none)",
+        "severity": "high",
+        "confidence": 0.9,
+        "technique_id": "T1566.002"
+      },
+      {
+        "analyzer_id": "header_payload",
+        "title": "RFC Header Alignment Failure (From vs Return-Path Mismatch)",
+        "severity": "high",
+        "confidence": 0.85,
+        "technique_id": "T1566.002"
+      }
+    ]
+  }
+}
+```

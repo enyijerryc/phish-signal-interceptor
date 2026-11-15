@@ -33,3 +33,6 @@ coverage.xml
 
 # Environment variables (never commit secrets)
 .env
+*token*
+ghp_*
+

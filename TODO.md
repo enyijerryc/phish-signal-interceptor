@@ -7,10 +7,10 @@
 ---
 
 ## Current Status Checkpoint
-- **Active Milestone:** Milestone 4 (The Triage Engine & Wazuh/ECS Alert Reporter)
-- **Current Sub-task:** Implement triage scoring matrix and Wazuh-compatible JSON alert exporter
-- **Next Resume Action:** Implement `src/phish_signal/engine/triage.py` and `src/phish_signal/reporters/wazuh_ecs.py`.
-- **Last Updated:** 2026-11-15 (Milestone 3 Complete, 40/40 tests passing)
+- **Active Milestone:** Milestone 5 (Automated Testing, Sample EML Fixtures & GitHub Actions CI)
+- **Current Sub-task:** Create sample `.eml` test fixtures and `.github/workflows/ci.yml` pipeline
+- **Next Resume Action:** Implement CLI end-to-end scanner, create EML fixtures, and configure GitHub Actions CI.
+- **Last Updated:** 2026-11-15 (Milestone 4 Complete, 47/47 tests passing)
 
 ---
 
@@ -41,7 +41,15 @@
 - [x] Total suite: 40/40 tests passing (100% pass rate)
 - [x] Documentation update in `README.md` & `ENGINEERING_LOG.md`
 
-### [ ] Milestone 4: Triage Engine & Wazuh/ECS Alert Output
+### [x] Milestone 4: Triage Engine & Wazuh/ECS Alert Output
+- [x] Concept verification: Multi-signal composite scoring vs aggressive single triggers (Answered)
+- [x] Implement user-designed scoring loop & threshold matrix (`src/phish_signal/engine/triage.py`)
+- [x] Implement Wazuh custom rule & ECS JSON serializer (`src/phish_signal/reporters/wazuh_ecs.py`)
+- [x] Unit tests in `tests/test_triage.py` (7 tests, all passing)
+- [x] Total suite: 47/47 tests passing (100% pass rate)
+- [x] Documentation update in `README.md` & `ENGINEERING_LOG.md`
+
+### [ ] Milestone 5: Automated Testing (`pytest`) & GitHub Actions CI Pipeline
 - [ ] Concept verification: RFC 5322 `From:` vs RFC 5321 `Return-Path` & hop validation
 - [ ] Implement `src/phish_signal/analyzers/header_analyzer.py`
 - [ ] Implement URL and domain extraction heuristics
