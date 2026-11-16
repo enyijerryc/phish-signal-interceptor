@@ -36,3 +36,7 @@ coverage.xml
 *token*
 ghp_*
 
+# Wazuh alert log files (may contain real email metadata — keep local only)
+logs/
+*.log
+
